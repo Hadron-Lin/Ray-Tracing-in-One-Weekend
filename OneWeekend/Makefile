@@ -1,9 +1,22 @@
-.PHONY: run test
+CXX := g++
+CXXFLAGS := -std=c++17 -O2 -Wall -Iinclude
 
-run:
-	g++ main.cc -o main
-	./main > image.ppm
+.PHONY: run test clean
 
-test:
-	g++ test.cc -o test
-	./test
+run: build/main
+	./build/main > build/image.ppm
+
+test: build/test
+	./build/test
+
+build/main: src/main.cc $(wildcard include/*.h)
+	@mkdir -p build
+	$(CXX) $(CXXFLAGS) $< -o $@
+
+build/test: src/test.cc $(wildcard include/*.h)
+	@mkdir -p build
+	$(CXX) $(CXXFLAGS) $< -o $@
+
+clean:
+	rm -rf build
+
