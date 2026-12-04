@@ -1,12 +1,15 @@
 #include "vec3.h"
 #include "ray.h"
+#include "sphere.h"
+#include "hittable.h"
 
 #include <iostream>
+#include <memory>
+
+using std::make_shared;
+using std::shared_ptr;
 
 int main() {
-    point3 o(0, 0, 0);
-    vec3 dir(2, 1, 3);
-    ray a = ray(o, dir);
-    std::cout << a.at(12) << '\n';
-
+    auto double_ptr = make_shared<double>(0.37);
+    std::cout << *double_ptr << '\n';
 }
